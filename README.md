@@ -1,35 +1,27 @@
-# VeilleHub
+# VeilleHub — POO
 
-Application web de gestion des veilles de classe : apprenants, sujets et présentations, avec un tableau de bord statistique.
+Refonte de VeilleHub en PHP 8 orientée objet, en conservant les fonctionnalités, la base de données et le frontend existants.
 
-## Aperçu de la base de données
+## Architecture
 
-![Diagramme ERD de VeilleHub](./database/erd.svg)
+- `src/Entity/` — entités métier et règles simples.
+- `src/Repository/` — accès aux données et requêtes SQL préparées.
+- `config/` — connexion PDO.
+- `includes/` — en-tête et pied de page.
+- `docs/` — documentation et diagrammes UML.
 
-## Fonctionnalités
+## Diagramme de classes
 
-- Gestion des apprenants et des sujets.
-- Suivi des présentations et des notes.
-- Tableau de bord : indicateurs clés, moyennes, top 3 et éléments en attente.
+<p align="center">
+  <img src="docs/class-diagram.svg" alt="Diagramme UML des classes VeilleHub" width="760">
+</p>
 
-## Technologies
+## Lancer le projet
 
-- PHP — PDO
-- MySQL
-- HTML / CSS
+```bash
+php -S localhost:8000
+```
 
-## Installation
+Ouvrir ensuite `http://localhost:8000`.
 
-1. Créer la base et les tables en important `database/schema.sql` dans MySQL.
-2. Vérifier les paramètres de connexion dans `config/database.php` (hôte, port, nom de base et identifiants).
-3. Depuis le dossier du projet, lancer le serveur PHP :
-
-   ```bash
-   php -S localhost:8000
-   ```
-
-4. Ouvrir `http://localhost:8000` dans le navigateur.
-
----
-
-*Projet pédagogique — VeilleHub.*
+> Prérequis : PHP 8 et une base MySQL initialisée avec `database/schema.sql` et `database/seed.sql`.
