@@ -1,4 +1,11 @@
 <?php
+
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
 require __DIR__ .'/../config/database.php';
 
 

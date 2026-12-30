@@ -1,3 +1,79 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
+require __DIR__ .'/../config/database.php';
+
+$erreurs = [];
+
+$id = $_GET['id'];
+
+$sql = 'SELECT * from sujets WHERE id = ?';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$id]);
+
+$sujet = $stmt->fetch();
+
+$titre =$sujet['titre'];
+$categorie = $sujet['categorie'];
+
+if(isset($_POST['modifier'])){
+    $titre = $_POST['titre'];
+    $categorie = $_POST['categorie'];
+    $difficulte = $_POST['difficulte'];
+    $formateur_id = $_POST['formateur_id'];
+    $description = $_POST['description'];
+
+
+    if(empty($titre)){
+        $erreurs[]= 'titre cant be empty';
+    }
+    
+    if(empty($erreurs)){
+    $sql = 'UPDATE sujets 
+    SET titre = ?, categorie = ?, difficulte = ?,
+    formateur_id = ?, description = ?
+    WHERE id = ?';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        $titre,
+        $categorie,
+        $difficulte,
+        $formateur_id,
+        $description,
+        $id
+    ]);
+
+    header('Location: index.php');
+    exit;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+?>
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -30,13 +106,16 @@
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(!empty($erreurs)):?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>La difficulté doit être 1, 2 ou 3.</li>
+        <?php foreach($erreurs as $erreur):?>
+        <li><?=htmlspecialchars($erreur)?></li>
+        <?php endforeach;?>
     </ul>
 </div>
-
+<?php endif;?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>
@@ -44,7 +123,7 @@
 
         <div>
             <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="Docker pour les débutants">
+            <input type="text" id="titre" name="titre" value="<?=htmlspecialchars($titre)?>">
         </div>
 
         <div class="form-row">

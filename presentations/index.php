@@ -1,4 +1,9 @@
 <?php
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
  require __DIR__ .'/../config/database.php';
 
  $sql = 'SELECT a.nom, a.prenom, s.titre, p.id, p.note, p.date_presentation, p.feedback
@@ -33,6 +38,9 @@ $present = $pdo->query($sql)->fetchAll();
             <a href="../sujets/index.php">Sujets</a>
             <a href="../apprenants/index.php">Apprenants</a>
             <a href="../presentations/index.php">Présentations</a>
+            <form action="../logout.php" method="POST">
+            <button id='logout' type="submit">Deconnexion</button>
+            </form>
         </nav>
     </div>
 </header>
@@ -49,6 +57,11 @@ $present = $pdo->query($sql)->fetchAll();
 <?php if(isset($_GET['succes']) && $_GET['succes']==='created'):?>
 <div class="alert alert-success">La présentation a bien été enregistrée.</div>
 <?php endif;?>
+
+<?php if(isset($_GET['succes']) && $_GET['succes']==='super'):?>
+<div class="alert alert-success">La présentation a bien été supprimée.</div>
+<?php endif;?>
+
 <!-- Tableau des présentations -->
 <section class="card table-wrap">
     <table>
@@ -75,7 +88,7 @@ $present = $pdo->query($sql)->fetchAll();
                     <a class="btn btn-light btn-sm" href="../presentations/edit.php?id=<?=$pres['id']?>">Noter</a>
                     <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?=$pres['id']?>">
-                        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('supprimer cette presentation?')">Supprimer</button>
+                        <button class="btn btn-danger btn-sm" type="submit" name="delete" onclick="return confirm('supprimer cette presentation?')">Supprimer</button>
                     </form>
                 </td>
             </tr>

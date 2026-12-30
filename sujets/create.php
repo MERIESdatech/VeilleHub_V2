@@ -1,5 +1,11 @@
 
 <?php
+
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
 require __DIR__ . '/../config/database.php';
 
 $erreurs = [];
@@ -32,9 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = "Veuillez choisir une difficulté.";
     }
 
-    if (!in_array($formateur_id, array_column($formateurs, 'id'))) {
-        $erreurs[] = "Veuillez choisir un formateur.";
-    }
+   
 
     if (empty($erreurs)) {
 
@@ -95,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="alert alert-error">
         Merci de corriger les erreurs suivantes :
         <ul>
-            <?php foreach ($erreurs as $erreur): ?>
+            <?php foreach($erreurs as $erreur): ?>
                 <li><?= htmlspecialchars($erreur) ?></li>
             <?php endforeach; ?>
         </ul>

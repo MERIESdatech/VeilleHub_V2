@@ -81,7 +81,9 @@ $notemyn = $pdo->query('SELECT ROUND(AVG(note), 2) FROM presentations')->fetchCo
             <a href="sujets/index.php">Sujets</a>
             <a href="apprenants/index.php">Apprenants</a>
             <a href="presentations/index.php">Présentations</a>
-            <button id='logout'>Deconnexion</button>
+            <form action="logout.php" method="POST">
+            <button id='logout' type="submit">Deconnexion</button>
+            </form>
         </nav>
     </div>
 </header>

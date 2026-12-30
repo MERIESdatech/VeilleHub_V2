@@ -1,4 +1,9 @@
 <?php
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
 require __DIR__ .'/../config/database.php';
 
 $sql = 'SELECT id, nom, prenom, email, classe 
@@ -30,6 +35,9 @@ $appre = $pdo->query($sql)->fetchAll();
             <a href="../sujets/index.php">Sujets</a>
             <a href="../apprenants/index.php">Apprenants</a>
             <a href="../presentations/index.php">Présentations</a>
+            <form action="../logout.php" method="POST">
+            <button id='logout' type="submit">Deconnexion</button>
+            </form>
         </nav>
     </div>
 </header>
@@ -81,7 +89,7 @@ $appre = $pdo->query($sql)->fetchAll();
                     <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=1">Modifier</a>
                     <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?=$app['id']?>">
-                        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('supprimer cette apprenant ?')">Supprimer</button>
+                        <button class="btn btn-danger btn-sm" type="submit" name="delete" onclick="return confirm('supprimer cette apprenant ?')">Supprimer</button>
                     </form>
                 </td>
             </tr>

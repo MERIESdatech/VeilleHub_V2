@@ -1,12 +1,41 @@
 <?php
+
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
 require __DIR__ .'/../config/database.php';
+
+
+$erreurs = [];
+
+$nom ="";
+$prenom = "";
+$email = "";
+
 
 if(isset($_POST['ajouter'])){
 
-$nom = $_POST['nom'];
-$prenom = $_POST['prenom'];
-$email = $_POST['email'];
+
+$nom = trim($_POST['nom']);
+$prenom = trim($_POST['prenom']);
+$email = trim($_POST['email']);
 $classe = $_POST['classe'];
+
+if(empty($nom)){
+    $erreurs[] = 'Nom est obligatiore ! ';
+}
+if(empty($prenom)){
+    $erreurs[] = 'Prenom est obligatoire ! ';
+}
+if(empty($email)){
+    $erreurs[] = "L'adresse email n'est pas valide.";
+}
+
+if(empty($erreurs)){
+
 
 $sql = 'INSERT INTO apprenants (  nom, prenom, email, classe)
 values (?,?,?,?)';
@@ -27,7 +56,7 @@ if($stmt->rowCount()>0){
 header('Location: index.php');
 exit;
 
-
+}
 }
 
 
@@ -68,13 +97,16 @@ exit;
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(!empty($erreurs)):?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>L'adresse email n'est pas valide.</li>
+        <?php foreach($erreurs as $erreur):?>
+        <li><?=htmlspecialchars($erreur)?></li>
+        <?php endforeach;?>
     </ul>
 </div>
-
+<?php endif;?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>

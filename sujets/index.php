@@ -1,4 +1,11 @@
 <?php
+session_start();
+
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
 
 require __DIR__ . '/../config/database.php';
 
@@ -32,6 +39,9 @@ $sujet = $pdo->query($sql)->fetchAll();
             <a href="../sujets/index.php">Sujets</a>
             <a href="../apprenants/index.php">Apprenants</a>
             <a href="../presentations/index.php">Présentations</a>
+            <form action="../logout.php" method="POST">
+            <button id='logout' type="submit">Deconnexion</button>
+            </form>
         </nav>
     </div>
 </header>
@@ -108,7 +118,7 @@ $sujet = $pdo->query($sql)->fetchAll();
         <td><?= htmlspecialchars($sjt['nom']." ".$sjt['prenom']) ?></td>
 
         <td class="actions">
-            <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $sjt['id'] ?>">Modifier</a>
+            <a class="btn btn-light btn-sm" name="modifier" href="../sujets/edit.php?id=<?= $sjt['id'] ?>">Modifier</a>
 
             <form method="post" action="delete.php">
                 <input type="hidden" name="id" value="<?= $sjt['id'] ?>">

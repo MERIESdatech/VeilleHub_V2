@@ -1,14 +1,40 @@
 <?php
+
+session_start();
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
+
+
 require __DIR__ .'/../config/database.php';
 
 $apprenants = $pdo->query("SELECT id, nom, prenom FROM apprenants")->fetchAll();
 $sujets = $pdo->query("SELECT id, titre FROM sujets")->fetchAll();
+
+$erreurs = [];
+
+
 
 if(isset($_POST['ajouter'])){
 
 $apprenant_id = $_POST['apprenant_id'];
 $sujet_id = $_POST['sujet_id'];
 $date_presentation = $_POST['date_presentation'];
+
+
+$sql = 'SELECT id FROM presentations
+WHERE apprenant_id = ? AND sujet_id = ?';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$apprenant_id, $sujet_id]);
+
+if ($stmt->fetch()) {
+    $erreurs[] = 'Cet apprenant a déjà présenté ce sujet.';
+}
+
+if(empty($erreurs)){
 
 $sql = 'INSERT INTO presentations (apprenant_id, sujet_id, date_presentation)
 values (?,?,?)';
@@ -23,18 +49,16 @@ $stmt->execute([
 
 
 ]);
+
 if($stmt->rowCount()>0){
     header('Location: index.php?succes=created');
     exit;
 }
 
 
-header('Location: index.php');
-exit;
 
 
-
-
+}
 
 
 }
@@ -76,13 +100,16 @@ exit;
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(!empty($erreurs)):?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>Cet apprenant a déjà présenté ce sujet.</li>
+        <?php foreach($erreurs as $erreur):?>
+        <li><?=htmlspecialchars($erreur)?></li>
+        <?php endforeach;?>
     </ul>
 </div>
-
+<?php endif;?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>
