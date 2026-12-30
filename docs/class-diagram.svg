@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">VeilleHub — UML class diagram</title>
+  <desc id="desc">Core domain classes: User inherited by Formateur and Apprenant, with Sujet and Presentation associations.</desc>
+  <defs>
+    <style>
+      .card{fill:#fff;stroke:#334155;stroke-width:1.8}
+      .head{fill:#eff6ff;stroke:#334155;stroke-width:1.8}
+      .name{font:700 18px Inter,Arial,sans-serif;fill:#0f172a}
+      .stereo{font:12px Inter,Arial,sans-serif;fill:#64748b}
+      .body{font:14px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#334155}
+      .line{stroke:#64748b;stroke-width:1.8;fill:none}
+      .inherit{stroke:#334155;stroke-width:1.8;fill:white}
+      .multi{font:13px Inter,Arial,sans-serif;fill:#475569}
+      .section{stroke:#cbd5e1;stroke-width:1}
+    </style>
+  </defs>
+
+  <!-- Inheritance -->
+  <path class="line" d="M560 185 V225 H285 V260"/>
+  <path class="line" d="M560 225 H835 V260"/>
+  <path class="inherit" d="M560 185 L550 201 L570 201 Z"/>
+  <path class="inherit" d="M285 260 L275 244 L295 244 Z"/>
+  <path class="inherit" d="M835 260 L825 244 L845 244 Z"/>
+
+  <!-- User -->
+  <rect class="card" x="410" y="35" width="300" height="150" rx="10"/>
+  <path class="head" d="M420 35 H700 Q710 35 710 45 V78 H410 V45 Q410 35 420 35Z"/>
+  <text class="stereo" x="560" y="56" text-anchor="middle">&lt;&lt;parent class&gt;&gt;</text>
+  <text class="name" x="560" y="73" text-anchor="middle">User</text>
+  <line class="section" x1="410" y1="78" x2="710" y2="78"/>
+  <text class="body" x="430" y="101"># id: int</text>
+  <text class="body" x="430" y="121"># nom: string</text>
+  <text class="body" x="430" y="141"># prenom: string</text>
+  <text class="body" x="430" y="161"># email: string</text>
+
+  <!-- Formateur -->
+  <rect class="card" x="135" y="260" width="300" height="115" rx="10"/>
+  <path class="head" d="M145 260 H425 Q435 260 435 270 V303 H135 V270 Q135 260 145 260Z"/>
+  <text class="name" x="285" y="289" text-anchor="middle">Formateur</text>
+  <line class="section" x1="135" y1="303" x2="435" y2="303"/>
+  <text class="body" x="155" y="329">+ role(): string</text>
+  <text class="body" x="155" y="352">+ nomComplet(): string</text>
+
+  <!-- Apprenant -->
+  <rect class="card" x="685" y="260" width="300" height="115" rx="10"/>
+  <path class="head" d="M695 260 H975 Q985 260 985 270 V303 H685 V270 Q685 260 695 260Z"/>
+  <text class="name" x="835" y="289" text-anchor="middle">Apprenant</text>
+  <line class="section" x1="685" y1="303" x2="985" y2="303"/>
+  <text class="body" x="705" y="329">- classe: string</text>
+  <text class="body" x="705" y="352">+ role(): string</text>
+
+  <!-- Sujet -->
+  <rect class="card" x="135" y="465" width="350" height="160" rx="10"/>
+  <path class="head" d="M145 465 H475 Q485 465 485 475 V508 H135 V475 Q135 465 145 465Z"/>
+  <text class="name" x="310" y="494" text-anchor="middle">Sujet</text>
+  <line class="section" x1="135" y1="508" x2="485" y2="508"/>
+  <text class="body" x="155" y="532">- id: int (readonly)</text>
+  <text class="body" x="155" y="552">- titre: string</text>
+  <text class="body" x="155" y="572">- categorie: string</text>
+  <text class="body" x="155" y="592">+ libelleCategorie(): string</text>
+  <text class="body" x="155" y="612">+ libelleDifficulte(): string</text>
+
+  <!-- Presentation -->
+  <rect class="card" x="635" y="465" width="350" height="160" rx="10"/>
+  <path class="head" d="M645 465 H975 Q985 465 985 475 V508 H635 V475 Q635 465 645 465Z"/>
+  <text class="name" x="810" y="494" text-anchor="middle">Presentation</text>
+  <line class="section" x1="635" y1="508" x2="985" y2="508"/>
+  <text class="body" x="655" y="532">- id: int (readonly)</text>
+  <text class="body" x="655" y="552">- apprenant: Apprenant</text>
+  <text class="body" x="655" y="572">- sujet: Sujet</text>
+  <text class="body" x="655" y="592">- note: ?float</text>
+  <text class="body" x="655" y="612">+ estNotee(): bool</text>
+
+  <!-- Associations -->
+  <path class="line" d="M285 375 V420 H310 V465"/>
+  <text class="multi" x="296" y="410">1</text>
+  <text class="multi" x="320" y="455">0..*</text>
+  <path class="line" d="M835 375 V420 H810 V465"/>
+  <text class="multi" x="845" y="410">1</text>
+  <text class="multi" x="820" y="455">0..*</text>
+  <path class="line" d="M485 545 H635"/>
+  <text class="multi" x="495" y="535">0..*</text>
+  <text class="multi" x="610" y="535">1</text>
+</svg>
